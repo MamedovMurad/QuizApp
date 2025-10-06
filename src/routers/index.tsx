@@ -10,6 +10,7 @@ import { EditQuestionEditForm } from '../pages/admin/questions/edit-question/Que
 import PromoList from '../pages/admin/promo-codes';
 import RegisterPage from '../pages/register';
 import CategoriesList from '../pages/admin/categories';
+import UsersTable from '../pages/admin/users';
 
 // Wrapper
 const SuspenseWrapper = ({ children }: { children: React.ReactNode }) => (
@@ -175,6 +176,14 @@ export const router = createBrowserRouter(
             element={
               <SuspenseWrapper>
                 <EditQuestionEditForm />
+              </SuspenseWrapper>
+            }
+          />
+          <Route
+            path="/admin/users"
+            element={
+              <SuspenseWrapper>
+                <UsersTable />
               </SuspenseWrapper>
             }
           />

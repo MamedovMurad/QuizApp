@@ -68,8 +68,19 @@ export function isAuthenticated() {
   return !!localStorage.getItem(TOKEN_KEY)
 }
 
+
 export const getMe = async () => {
   const response = await api.get("/get-me")
 
+  return response
+}
+
+export const getUsers = async()=>{
+  const response = await api.get("/admin/users")
+  return response
+}
+
+export const getUserPackage = async(id:string|number)=>{
+  const response = await api.get("/admin/get-user-package/"+id)
   return response
 }

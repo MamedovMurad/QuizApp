@@ -21,6 +21,7 @@ import {
   TagOutlined,
   MailOutlined,
   CaretRightFilled,
+  UserAddOutlined,
 } from '@ant-design/icons';
 import { useLocation, useNavigate, Outlet } from 'react-router-dom';
 import { useAuthContext } from '../../context/AuthProvider';
@@ -67,6 +68,11 @@ const allMenuItems: MenuProps['items'] = [
         key: '/admin/categories',
         label: 'categories',
         icon: <CaretRightFilled />,
+      },
+       {
+        key: '/admin/users',
+        label: 'users',
+        icon: <UserAddOutlined />,
       },
           {
         key: '/admin/promos',
