@@ -59,7 +59,8 @@ export default function ResultDetailPage() {
           calculatePartialPoint={calculatePartialPoint}
         />
         {
-          user?.role === 'admin' && <>
+          //user?.role === 'admin' &&
+           <>
             <h1 className="text-3xl font-bold text-gray-800">Exam Result Summary</h1>
 
             <div className="space-y-6">
