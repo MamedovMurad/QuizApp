@@ -5,13 +5,13 @@ import { CheckCircleOutlined, CloseCircleOutlined } from '@ant-design/icons';
 import { Card, Tag, Spin } from 'antd';
 import { getResults } from '../../../api/quiz';
 import ResultStatsChart from './_components/ResultStatsChart';
-import { useAuthContext } from '../../../context/AuthProvider';
+//import { useAuthContext } from '../../../context/AuthProvider';
 
 export default function ResultDetailPage() {
   const { id } = useParams();
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const { user } = useAuthContext();
+ // const { user } = useAuthContext();
   useEffect(() => {
     if (!id) return;
     getResults(id).then((res) => {
