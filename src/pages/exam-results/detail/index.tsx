@@ -11,7 +11,7 @@ export default function ResultDetailPage() {
   const { id } = useParams();
   const [result, setResult] = useState<any>(null);
   const [loading, setLoading] = useState(true);
- // const { user } = useAuthContext();
+  // const { user } = useAuthContext();
   useEffect(() => {
     if (!id) return;
     getResults(id).then((res) => {
@@ -33,9 +33,8 @@ export default function ResultDetailPage() {
 
     if (correct) return point;
 
-    if (['blanks', 'multiple', 'dragdrop', 'yesno'].includes(type)) {
+    if (['blanks', 'dragdrop', 'yesno'].includes(type)) {
       if (!Array.isArray(correct_answer) || !Array.isArray(your_answer)) return 0;
-
       const total = correct_answer.length;
       let correctCount = 0;
 
@@ -44,6 +43,18 @@ export default function ResultDetailPage() {
           correctCount += 1;
         }
       });
+
+      return +(point * (correctCount / total)).toFixed(2);
+    }
+
+    if (type === 'multiple') {
+      if (!Array.isArray(correct_answer) || !Array.isArray(your_answer)) return 0;
+
+      const total = correct_answer.length;
+
+      const correctCount = correct_answer.filter((ans: string) =>
+        your_answer.includes(ans)
+      ).length;
 
       return +(point * (correctCount / total)).toFixed(2);
     }
@@ -60,7 +71,7 @@ export default function ResultDetailPage() {
         />
         {
           //user?.role === 'admin' &&
-           <>
+          <>
             <h1 className="text-3xl font-bold text-gray-800">Exam Result Summary</h1>
 
             <div className="space-y-6">
@@ -122,19 +133,28 @@ export default function ResultDetailPage() {
                     </div>
 
                     <div className="text-sm text-gray-700 mb-1">
-                      <strong>Your Answer:</strong>{' '}
+                      <strong>Your Answer:</strong>
                       {Array.isArray(item.your_answer) && item.your_answer.length > 0 ? (
-                        item.your_answer.flat().join(', ')
+                        <ul className="list-disc ml-5 mt-1">
+                          {item.your_answer.flat().map((ans: string, i: number) => (
+                            <li key={i}>{ans}</li>
+                          ))}
+                        </ul>
                       ) : (
-                        <span className="italic text-gray-400">No Answer</span>
+                        <span className="italic text-gray-400 ml-1">No Answer</span>
                       )}
                     </div>
+
                     <div className="text-sm text-gray-700">
-                      <strong>Correct Answer:</strong>{' '}
+                      <strong>Correct Answer:</strong>
                       {Array.isArray(item.correct_answer) && item.correct_answer.length > 0 ? (
-                        item.correct_answer.flat().join(', ')
+                        <ul className="list-disc ml-5 mt-1">
+                          {item.correct_answer.flat().map((ans: string, i: number) => (
+                            <li key={i}>{ans}</li>
+                          ))}
+                        </ul>
                       ) : (
-                        <span className="italic text-gray-400">No Correct Answer</span>
+                        <span className="italic text-gray-400 ml-1">No Correct Answer</span>
                       )}
                     </div>
                   </Card>
