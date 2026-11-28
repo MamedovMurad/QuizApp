@@ -4,7 +4,7 @@ import { messageApi } from '../context/MessageContext'
  // path as needed
 
 const api = axios.create({
-  baseURL: 'https://quiz.honeybal.net/api',
+  baseURL: import.meta.env.VITE_API_URL || 'https://api.dataexamhub.com/api',
   withCredentials: true,
 })
 
